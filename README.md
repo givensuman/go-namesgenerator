@@ -1,34 +1,52 @@
 ![go-namesgenerator logo](./assets/logo.png)
 
-*What's in a name? That which we call a rose by any other name would smell as sweet.*
-
 # go-namesgenerator
 
-This is a modified equivalent to [moby/moby/namesgenerator](https://pkg.go.dev/github.com/docker/docker@v28.5.2+incompatible/pkg/namesgenerator) which has been deprecated.
+[![Go Reference](https://pkg.go.dev/badge/github.com/givensuman/go-namesgenerator.svg)](https://pkg.go.dev/github.com/givensuman/go-namesgenerator)
 
-## Install
+## Installation
 
 ```bash
 go get github.com/givensuman/go-namesgenerator
 ```
 
-Import:
-
 ```go
-import (
-  "github.com/givensuman/go-namesgenerator"
-)
+import "github.com/givensuman/go-namesgenerator"
 ```
+
+The package name is `namesgenerator`.
 
 ## Usage
 
 ```go
-// GetRandomName generates a random name from the list of adjectives and animals in this package
-// formatted as "adjective_animal". For example 'focused_squirrel'. If retry is non-zero, a random
-// integer between 0 and 10 will be added to the end of the name, e.g `focused_squirrel3`
-func GetRandomName(retry int) string
+package main
+
+import (
+	"fmt"
+
+	"github.com/givensuman/go-namesgenerator"
+)
+
+func main() {
+	fmt.Println(namesgenerator.GetRandomName(0)) // for example, focused_squirrel
+	fmt.Println(namesgenerator.GetRandomName(1)) // for example, focused_squirrel3
+}
 ```
+
+### `GetRandomName(retry int) string`
+
+Returns a random `adjective_animal` name. If `retry` is greater than zero, a digit from 0 to 9 is added to the end. Names are not guaranteed to be unique, and they come from `math/rand`, so don't use them where they must be unpredictable.
+
+## Requirements
+
+Requires Go 1.24 or later.
+
+## Acknowledgement
+
+*What's in a name? That which we call a rose by any other name would smell as sweet.*
+
+This was a fork of the deprecated [`namesgenerator` package from Moby](https://pkg.go.dev/github.com/docker/docker@v28.5.2+incompatible/pkg/namesgenerator). The code derived from Moby is licensed under the [Apache License 2.0](./LICENSE-APACHE); see [NOTICE.moby](./NOTICE.moby).
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](./LICENSE) for original work. Code derived from Moby is [Apache-2.0](./LICENSE-APACHE).

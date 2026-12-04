@@ -1,3 +1,12 @@
+// This file is derived from pkg/namesgenerator in Moby
+// (https://github.com/moby/moby), Copyright 2012-2017 Docker, Inc.,
+// licensed under the Apache License, Version 2.0. See LICENSE-APACHE and
+// NOTICE.moby.
+//
+// Changes from the original: names use animals instead of surnames, the
+// adjective list was reduced, and the special case that rejected one name
+// was removed.
+
 // Package namesgenerator generates random names.
 package namesgenerator
 
@@ -306,7 +315,7 @@ var (
 
 // GetRandomName generates a random name from the list of adjectives and animals in this package
 // formatted as "adjective_animal". For example 'focused_squirrel'. If retry is non-zero, a random
-// integer between 0 and 10 will be added to the end of the name, e.g `focused_squirrel3`
+// integer from 0 to 9 will be added to the end of the name, e.g `focused_squirrel3`
 func GetRandomName(retry int) string {
 	name := left[rand.Intn(len(left))] + "_" + right[rand.Intn(len(right))] //nolint:gosec // G404: Use of weak random number generator (math/rand instead of crypto/rand)
 
