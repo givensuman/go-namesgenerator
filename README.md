@@ -2,16 +2,18 @@
 
 # go-namesgenerator
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/givensuman/go-namesgenerator.svg)](https://pkg.go.dev/github.com/givensuman/go-namesgenerator)
+[![Go Reference](https://pkg.go.dev/badge/tangled.org/given.tngl.sh/go-namesgenerator.svg)](https://pkg.go.dev/tangled.org/given.tngl.sh/go-namesgenerator)
+
+Developed on [Tangled](https://tangled.org/given.tngl.sh/go-namesgenerator). The [GitHub repository](https://github.com/givensuman/go-namesgenerator) is a mirror.
 
 ## Installation
 
 ```bash
-go get github.com/givensuman/go-namesgenerator
+go get tangled.org/given.tngl.sh/go-namesgenerator
 ```
 
 ```go
-import "github.com/givensuman/go-namesgenerator"
+import "tangled.org/given.tngl.sh/go-namesgenerator"
 ```
 
 The package name is `namesgenerator`.
@@ -24,7 +26,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/givensuman/go-namesgenerator"
+	"tangled.org/given.tngl.sh/go-namesgenerator"
 )
 
 func main() {
